@@ -1,9 +1,17 @@
 import React from 'react'
-
-const index = () => {
+import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
+import { Outlet } from 'react-router-dom'
+const Index = () => {
   return (
-    <div>index</div>
+    <div className="flex flex-col min-h-screen">
+      <Navbar/>
+      <main className='flex-grow'>
+        <Outlet/>
+      </main>
+      <Footer/>
+    </div>
   )
 }
 
-export default index
+export default Index
