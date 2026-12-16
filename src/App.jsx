@@ -1,27 +1,42 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import Layout from "./layout/index"
-import Signup from "./pages/Signup"
-import LoginPage from "./pages/LoginPage"
-import HomePage from "./pages/HomePage"
-import {Routes,Route} from "react-router-dom"
+import { useState } from "react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import heroImg from "./assets/hero.png";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import "./App.css";
+import Layout from "./layout/index";
+import Signup from "./pages/Signup";
+import LoginPage from "./pages/LoginPage";
+import HomePage from "./pages/HomePage";
+import { Routes, Route } from "react-router-dom";
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
 
   return (
     <>
-    <Routes>
-      <Route path="/" element={<Layout/>}>
-      <Route path="/home" element={<HomePage />}/>
-      <Route path="/login" element={<LoginPage />}/>
-      <Route path="/signup" element={<Signup />}/>
-      </Route>
-    </Routes>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<Signup />} />
+        </Route>
+      </Routes>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
