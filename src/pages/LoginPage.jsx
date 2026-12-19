@@ -9,7 +9,6 @@ const LoginPage = () => {
     email: "",
     password: "",
   });
-  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,11 +21,11 @@ const LoginPage = () => {
       const user = await login(formData.email, formData.password);
       if (user) {
         toast.success("Login successfully");
-        localStorage.setItem("user", JSON.stringify(user));
+        // localStorage.setItem("user", JSON.stringify(user));
       }
-      navigate("/home");
+      // navigate("/home");
     } catch (error) {
-      toast.error("Invalid Email or Password");
+      toast.error("An error occurred while logging in");
       console.error(error);
     }
   };
